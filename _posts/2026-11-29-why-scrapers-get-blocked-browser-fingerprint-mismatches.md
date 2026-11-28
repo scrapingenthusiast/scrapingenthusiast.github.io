@@ -14,7 +14,7 @@ Swapping a scraper's `User-Agent` string and rotating through another batch of r
 Every web request leaves clues at three separate layers. Making those layers tell a consistent story is what browser fingerprint consistency means.
 
 <div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:12px;margin:1.5em 0;">
-  <iframe src="https://www.youtube-nocookie.com/embed/MvDuRhZymA8?rel=0" title="Browser Fingerprint Consistency: Audit TLS, HTTP/2 and JS Signals with Playwright" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;"></iframe>
+  <iframe src="https://www.youtube.com/embed/MvDuRhZymA8?rel=0" title="Browser Fingerprint Consistency: Audit TLS, HTTP/2 and JS Signals with Playwright" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;"></iframe>
 </div>
 
 ## Why headers alone do not fool anti-bot checks
