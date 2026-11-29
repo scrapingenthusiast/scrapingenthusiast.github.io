@@ -37,7 +37,7 @@ Use server mode when someone is waiting:
 - The morning a sponsored video is due: "has @creator posted it yet?"
 - An AI assistant tool for questions like "what has @x posted lately?"
 
-Use a scheduled batch run for the roster: tracking 150 creators every week, or pulling more than 100 videos per creator for a deeper audit. Server mode handles one creator per request, up to 100 videos, and the normal input run still covers everything else.
+Use a scheduled batch run for the roster: tracking 150 creators every week, with the results saved to a dataset. Server mode handles one creator per request, up to 100 videos per page (more if you page, see below), and the normal input run still covers everything else.
 
 ## The address and the three ways to name a creator
 
@@ -58,6 +58,10 @@ Then optionally `limit`, the number of latest videos you want, from 2 to 100 (de
 In practice, use `username` when your CRM stores handles and `url` when people paste profile links. Use `userId` if you already have TikTok's numeric ID, for example from an earlier lookup. Unlike a handle, the ID doesn't change if the creator renames their account.
 
 The response is a list of the creator's latest videos, the same objects a normal run puts in a dataset.
+
+### Need more than 100 videos?
+
+Add `paging` = `true` to the query. The reply then comes as two parts: `items` (the videos) and `meta`. If `meta.hasMore` is `true`, send the same request again with `cursor` set to `meta.nextCursor` to get the next, older batch. In n8n or Make that's a loop that stops when `hasMore` is `false`. Each batch is charged per video like any other request, so stop as soon as you have enough.
 
 ## Store the token once, not in every doc
 
@@ -147,8 +151,8 @@ else:
 
 ## Limits and cost
 
-- One creator per request, 2 to 100 of their latest videos.
-- For many creators at once, or more than 100 videos, use the normal input run, which saves to a dataset.
+- One creator per request, 2 to 100 videos per page. Use `paging` and `cursor` to go further back.
+- For many creators at once, use the normal input run, which saves to a dataset.
 - Apify gives a server-mode request about five minutes to finish, so give your HTTP step a timeout of that length.
 - Results aren't stored. Save what you need.
 - You pay per video returned (`result-item`), and only for what you actually receive. See the [Store page](https://apify.com/novi/tiktok-user-api?fpr=7hce1m) for current pricing.
