@@ -30,7 +30,7 @@ Server mode suits one link at a time, when someone wants the answer now:
 - A browser extension that shows a video's numbers while you're looking at it.
 - An AI assistant that gets a "look up this TikTok link" tool.
 
-A normal scheduled run is still the better choice for a list of 200 links, for more than 100 videos, or for a weekly report you want to keep as a dataset. Server mode handles one link per request and returns at most 100 videos. The batch run works the same way it always did.
+A normal scheduled run is still the better choice for a list of 200 links, for thousands of videos, or for a weekly report you want to keep as a dataset. Server mode handles one link per request and returns at most 100 videos at a time. For a profile, hashtag or search you can ask for the next 100 with a cursor (see the limits section). The batch run works the same way it always did.
 
 ## One address for every kind of link
 
@@ -55,7 +55,7 @@ Optional extras:
 
 | Parameter | What it does | Default |
 |---|---|---|
-| `limit` | How many videos to return, 1 to 100 | 20 |
+| `limit` | How many videos to return per request, 1 to 100 | 20 |
 | `location` | Two-letter country code (IR, AQ, KP and TD aren't supported) | US |
 | `sortType` | For searches and hashtags: `DEFAULT`, `RELEVANCE`, `MOST_LIKED`, `MOST_RECENT` | none |
 | `dateRange` | For searches and hashtags: `DEFAULT`, `ALL_TIME`, `YESTERDAY`, `WEEK`, `MONTH`, `THREE_MONTH`, `SIX_MONTH` | none |
@@ -169,7 +169,8 @@ else console.log((await res.json()).map(v => [v.author?.unique_id, v.statistics?
 ## Limits and cost
 
 - One link or one keyword per request, and 1 to 100 videos.
-- `customMapFunction`, several links at once, and more than 100 videos are only available in the normal run.
+- Want more than 100 for a profile, hashtag or search? Add `paging=true` to the first request. The reply then includes `meta.nextCursor`. Send it back as `cursor` to get the next batch, and stop when `meta.hasMore` is `false`. The cursor works for 24 hours and only for your account.
+- `customMapFunction` and several links at once are only available in the normal run.
 - Apify gives a server-mode request about five minutes to finish, so set your tool's timeout to match.
 - Results aren't stored on Apify.
 - Billing is per video returned (`result-item`), plus the same per-task events a normal run uses. A single-video lookup, for example, also counts as a `single-video-query`. Current rates are on the [Store page](https://apify.com/novi/tiktok-scraper-ultimate?fpr=7hce1m).
