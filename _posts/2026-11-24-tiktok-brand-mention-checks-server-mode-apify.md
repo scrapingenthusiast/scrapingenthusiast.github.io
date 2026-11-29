@@ -159,7 +159,7 @@ The answers this actor can give you, in plain words:
 
 ## Limits worth knowing
 
-- Up to 10 keywords per request, and up to 500 videos per keyword. The actor searches up to four keywords at a time.
+- Up to 10 keywords per request, and up to 500 videos per keyword. The actor searches up to four keywords at a time. Need more than 500 for one keyword? Search that keyword on its own, then send the `nextCursor` from the reply back as `cursor` to get the next batch.
 - The "unlimited" option from the normal run (`isUnlimited`) isn't available in server mode.
 - Apify gives a server-mode request about five minutes to finish. The actor's own cut-off of about three and a half minutes is there to keep you under that.
 - Results aren't stored. Save what you need in the next step.
